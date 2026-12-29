@@ -6,6 +6,9 @@
 var o=JSON.parse(decodeURIComponent(escape(atob(m[1].replace(/-/g,"+").replace(/_/g,"/")))));["btca-dig", "btca-dig-bak", "btca-dig-opt", "btca-notes", "btca-lang"].forEach(function(k){var v=o[k];if(typeof v!=="string"||v.length>2e5||localStorage.getItem(k)!==null)return;
 if(k==="btca-lang"){if(!/^(ko|en|ja|zh|es)$/.test(v))return}else JSON.parse(v);localStorage.setItem(k,v)})}}catch(e){}
 var h="";try{h=m[2]?"#"+decodeURIComponent(m[2]):""}catch(e){}history.replaceState(null,"",location.pathname+location.search+h)})()</script>
+<script>(function(){if(location.hostname!=="btc.habitnara.com"||!/KAKAOTALK/.test(navigator.userAgent))return;try{if(sessionStorage.getItem("btca-out"))return;
+var has=function(k,f){try{return Object.keys(JSON.parse(localStorage.getItem(k))[f]).length>0}catch(e){return false}};if(has("btca-dig","f")||has("btca-notes","badges"))return;
+sessionStorage.setItem("btca-out","1")}catch(e){return}window.btcaOut=1;var u=location.href;addEventListener("DOMContentLoaded",function(){location.href="kakaotalk://web/openExternal?url="+encodeURIComponent(u)})})()</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>誕生日のビットコインブロックを探す：その日最初のブロック番号とハッシュ | ビットコイン考古学</title>
 <meta name="description" content="誕生日の月と日を選ぶと、2009年から毎年その日に最初に採掘されたビットコインのブロックが出る。番号、時刻、報酬、ハッシュを見て、カードに保存して送れる。登録不要で無料。">
@@ -34,7 +37,7 @@ var h="";try{h=m[2]?"#"+decodeURIComponent(m[2]):""}catch(e){}history.replaceSta
 <link rel="stylesheet" href="../story/story.css?v=10ab2629">
 <link rel="stylesheet" href="bday.css?v=6a92c2c3">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"誕生日に採掘されたビットコインのブロック","description":"誕生日の月と日を選ぶと、2009年から毎年その日に最初に採掘されたビットコインのブロックが出る。番号、時刻、報酬、ハッシュを見て、カードに保存して送れる。登録不要で無料。","url":"https://btc.habitnara.com/birthday/ja.html","image":"https://btc.habitnara.com/og/birthday-ja.jpg","inLanguage":"ja","isAccessibleForFree":true,"applicationCategory":"EducationalApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"ビットコイン考古学","url":"https://btc.habitnara.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"トップ","item":"https://btc.habitnara.com/ja.html"},{"@type":"ListItem","position":2,"name":"誕生日ブロック","item":"https://btc.habitnara.com/birthday/ja.html"}]}]}</script>
-<script>if(location.hostname==="btc.habitnara.com"){window.goatcounter={path:function(p){return location.host+p}};var g=document.createElement("script");g.async=true;g.src="https://gc.zgo.at/count.js";g.setAttribute("data-goatcounter","https://habitschool.goatcounter.com/count");document.head.appendChild(g)}</script>
+<script>if(location.hostname==="btc.habitnara.com"){window.goatcounter={path:function(p){return location.host+p}};(function(){var go=function(){var g=document.createElement("script");g.async=true;g.src="https://gc.zgo.at/count.js";g.setAttribute("data-goatcounter","https://habitschool.goatcounter.com/count");document.head.appendChild(g)};if(window.btcaOut)setTimeout(function(){if(document.visibilityState==="visible")go()},4000);else go()})()}</script>
 </head>
 <body class="l-ja">
 <header class="top"><a class="brand" href="../ja.html">ビットコイン考古学</a><nav class="langs" aria-label="言語"><a href="./" hreflang="ko" lang="ko">한국어</a><a href="en.html" hreflang="en" lang="en">English</a><a href="ja.html" hreflang="ja" lang="ja" aria-current="page">日本語</a><a href="zh.html" hreflang="zh-Hans" lang="zh-Hans">中文</a><a href="es.html" hreflang="es" lang="es">Español</a></nav></header>

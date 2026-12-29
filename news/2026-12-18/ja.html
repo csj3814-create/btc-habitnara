@@ -6,6 +6,9 @@
 var o=JSON.parse(decodeURIComponent(escape(atob(m[1].replace(/-/g,"+").replace(/_/g,"/")))));["btca-dig", "btca-dig-bak", "btca-dig-opt", "btca-notes", "btca-lang"].forEach(function(k){var v=o[k];if(typeof v!=="string"||v.length>2e5||localStorage.getItem(k)!==null)return;
 if(k==="btca-lang"){if(!/^(ko|en|ja|zh|es)$/.test(v))return}else JSON.parse(v);localStorage.setItem(k,v)})}}catch(e){}
 var h="";try{h=m[2]?"#"+decodeURIComponent(m[2]):""}catch(e){}history.replaceState(null,"",location.pathname+location.search+h)})()</script>
+<script>(function(){if(location.hostname!=="btc.habitnara.com"||!/KAKAOTALK/.test(navigator.userAgent))return;try{if(sessionStorage.getItem("btca-out"))return;
+var has=function(k,f){try{return Object.keys(JSON.parse(localStorage.getItem(k))[f]).length>0}catch(e){return false}};if(has("btca-dig","f")||has("btca-notes","badges"))return;
+sessionStorage.setItem("btca-out","1")}catch(e){return}window.btcaOut=1;var u=location.href;addEventListener("DOMContentLoaded",function(){location.href="kakaotalk://web/openExternal?url="+encodeURIComponent(u)})})()</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AIが見つけた暗号の弱点の警告から2週間、チェーンで何が動いたか | ビットコイン考古学</title>
 <meta name="description" content="12月2日、米政府はAI研究所が見つけた暗号の弱点を理由に、ポスト量子暗号への移行を急ぐよう勧めた。ビットコインの曲線が弱まったという根拠はまだない。それでも2009年の採掘報酬や取引所の金庫が、公開鍵の出ていない新しいアドレスへ大量に移された。8つのニュースを選び、確かめられる数字はブロックデータで読み直した。">
@@ -81,7 +84,7 @@ h1{font:800 clamp(32px,5.4vw,52px)/1.08 var(--head);margin:0 0 16px;letter-spaci
 .foot{border-top:1px solid var(--rule);padding:24px clamp(16px,4vw,40px) 40px;font-size:14px;color:var(--mute);text-align:center}
 .foot p{margin:6px auto;max-width:640px}
 </style>
-<script>if(location.hostname==="btc.habitnara.com"){window.goatcounter={path:function(p){return location.host+p}};var g=document.createElement("script");g.async=true;g.src="https://gc.zgo.at/count.js";g.setAttribute("data-goatcounter","https://habitschool.goatcounter.com/count");document.head.appendChild(g)}</script>
+<script>if(location.hostname==="btc.habitnara.com"){window.goatcounter={path:function(p){return location.host+p}};(function(){var go=function(){var g=document.createElement("script");g.async=true;g.src="https://gc.zgo.at/count.js";g.setAttribute("data-goatcounter","https://habitschool.goatcounter.com/count");document.head.appendChild(g)};if(window.btcaOut)setTimeout(function(){if(document.visibilityState==="visible")go()},4000);else go()})()}</script>
 </head>
 <body class="l-ja">
 <header class="top"><a class="brand" href="../../ja.html">ビットコイン考古学</a><nav class="langs" aria-label="言語"><a href="index.html" hreflang="ko" lang="ko">한국어</a><a href="en.html" hreflang="en" lang="en">English</a><a href="ja.html" hreflang="ja" lang="ja" aria-current="page">日本語</a><a href="zh.html" hreflang="zh-Hans" lang="zh-Hans">中文</a><a href="es.html" hreflang="es" lang="es">Español</a></nav></header>

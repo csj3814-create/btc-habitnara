@@ -6,6 +6,9 @@
 var o=JSON.parse(decodeURIComponent(escape(atob(m[1].replace(/-/g,"+").replace(/_/g,"/")))));["btca-dig", "btca-dig-bak", "btca-dig-opt", "btca-notes", "btca-lang"].forEach(function(k){var v=o[k];if(typeof v!=="string"||v.length>2e5||localStorage.getItem(k)!==null)return;
 if(k==="btca-lang"){if(!/^(ko|en|ja|zh|es)$/.test(v))return}else JSON.parse(v);localStorage.setItem(k,v)})}}catch(e){}
 var h="";try{h=m[2]?"#"+decodeURIComponent(m[2]):""}catch(e){}history.replaceState(null,"",location.pathname+location.search+h)})()</script>
+<script>(function(){if(location.hostname!=="btc.habitnara.com"||!/KAKAOTALK/.test(navigator.userAgent))return;try{if(sessionStorage.getItem("btca-out"))return;
+var has=function(k,f){try{return Object.keys(JSON.parse(localStorage.getItem(k))[f]).length>0}catch(e){return false}};if(has("btca-dig","f")||has("btca-notes","badges"))return;
+sessionStorage.setItem("btca-out","1")}catch(e){return}window.btcaOut=1;var u=location.href;addEventListener("DOMContentLoaded",function(){location.href="kakaotalk://web/openExternal?url="+encodeURIComponent(u)})})()</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ビットコイン発掘ゲーム：掘る、量る、つなぐで事実を見分ける | ビットコイン考古学</title>
 <meta name="description" content="岩を掘り、天びんで量り、お金の道を糸でつなぐ。8つの手の動きで、ビットコインの有名な話72個が事実かどうかを見分ける無料ゲーム。インストールも登録もなし、スマホでもPCでも遊べる。">
@@ -34,7 +37,7 @@ var h="";try{h=m[2]?"#"+decodeURIComponent(m[2]):""}catch(e){}history.replaceSta
 <link rel="stylesheet" href="dig.css?v=778770ed">
 <style>:root{--img:url(../img/hero.webp);--loc:"Noto Sans JP"}</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"VideoGame","name":"発掘キャンプ | ビットコイン考古学","description":"岩を掘り、天びんで量り、お金の道を糸でつなぐ。8つの手の動きで、ビットコインの有名な話72個が事実かどうかを見分ける無料ゲーム。インストールも登録もなし、スマホでもPCでも遊べる。","url":"https://btc.habitnara.com/dig/ja.html","image":"https://btc.habitnara.com/og/dig-ja.jpg","inLanguage":"ja","isAccessibleForFree":true,"gamePlatform":"Web browser","applicationCategory":"Game","operatingSystem":"Any","genre":["Puzzle","Educational"],"offers":{"@type":"Offer","price":0,"priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"ビットコイン考古学","url":"https://btc.habitnara.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ビットコイン考古学","item":"https://btc.habitnara.com/ja.html"},{"@type":"ListItem","position":2,"name":"発掘キャンプ","item":"https://btc.habitnara.com/dig/ja.html"}]}]}</script>
-<script>if(location.hostname==="btc.habitnara.com"){window.goatcounter={path:function(p){return location.host+p}};var g=document.createElement("script");g.async=true;g.src="https://gc.zgo.at/count.js";g.setAttribute("data-goatcounter","https://habitschool.goatcounter.com/count");document.head.appendChild(g)}</script>
+<script>if(location.hostname==="btc.habitnara.com"){window.goatcounter={path:function(p){return location.host+p}};(function(){var go=function(){var g=document.createElement("script");g.async=true;g.src="https://gc.zgo.at/count.js";g.setAttribute("data-goatcounter","https://habitschool.goatcounter.com/count");document.head.appendChild(g)};if(window.btcaOut)setTimeout(function(){if(document.visibilityState==="visible")go()},4000);else go()})()}</script>
 </head>
 <body class="l-ja">
 <main id="g">

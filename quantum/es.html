@@ -6,6 +6,9 @@
 var o=JSON.parse(decodeURIComponent(escape(atob(m[1].replace(/-/g,"+").replace(/_/g,"/")))));["btca-dig", "btca-dig-bak", "btca-dig-opt", "btca-notes", "btca-lang"].forEach(function(k){var v=o[k];if(typeof v!=="string"||v.length>2e5||localStorage.getItem(k)!==null)return;
 if(k==="btca-lang"){if(!/^(ko|en|ja|zh|es)$/.test(v))return}else JSON.parse(v);localStorage.setItem(k,v)})}}catch(e){}
 var h="";try{h=m[2]?"#"+decodeURIComponent(m[2]):""}catch(e){}history.replaceState(null,"",location.pathname+location.search+h)})()</script>
+<script>(function(){if(location.hostname!=="btc.habitnara.com"||!/KAKAOTALK/.test(navigator.userAgent))return;try{if(sessionStorage.getItem("btca-out"))return;
+var has=function(k,f){try{return Object.keys(JSON.parse(localStorage.getItem(k))[f]).length>0}catch(e){return false}};if(has("btca-dig","f")||has("btca-notes","badges"))return;
+sessionStorage.setItem("btca-out","1")}catch(e){return}window.btcaOut=1;var u=location.href;addEventListener("DOMContentLoaded",function(){location.href="kakaotalk://web/openExternal?url="+encodeURIComponent(u)})})()</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Computadoras cuánticas y Bitcoin: monedas de Satoshi 1,126,872 BTC, 7.16 M BTC con clave expuesta (dic. 2026)</title>
 <meta name="description" content="Computadoras cuánticas y Bitcoin: monedas de Satoshi, unos 1,126,872 BTC; 7.16 M con clave expuesta; en dic. 2026 se movieron 20,350 BTC antiguos y 248,597 de Binance.">
@@ -121,7 +124,7 @@ h1{font:800 clamp(32px,5.4vw,52px)/1.08 var(--head);margin:0 0 16px;letter-spaci
 .rep .calc ol{margin:0;padding-left:20px}.rep .calc li{margin:0 0 8px;font-size:15px}
 @media(max-width:480px){.rep .layers li{grid-template-columns:1fr}.rep .layers b{text-align:left}.rep .layers li:nth-child(n){margin-left:0}}
 </style>
-<script>if(location.hostname==="btc.habitnara.com"){window.goatcounter={path:function(p){return location.host+p}};var g=document.createElement("script");g.async=true;g.src="https://gc.zgo.at/count.js";g.setAttribute("data-goatcounter","https://habitschool.goatcounter.com/count");document.head.appendChild(g)}</script>
+<script>if(location.hostname==="btc.habitnara.com"){window.goatcounter={path:function(p){return location.host+p}};(function(){var go=function(){var g=document.createElement("script");g.async=true;g.src="https://gc.zgo.at/count.js";g.setAttribute("data-goatcounter","https://habitschool.goatcounter.com/count");document.head.appendChild(g)};if(window.btcaOut)setTimeout(function(){if(document.visibilityState==="visible")go()},4000);else go()})()}</script>
 </head>
 <body class="l-es">
 <header class="top"><a class="brand" href="../es.html">Arqueología de Bitcoin</a><nav class="langs" aria-label="Idioma"><a href="index.html" hreflang="ko" lang="ko">한국어</a><a href="en.html" hreflang="en" lang="en">English</a><a href="ja.html" hreflang="ja" lang="ja">日本語</a><a href="zh.html" hreflang="zh-Hans" lang="zh-Hans">中文</a><a href="es.html" hreflang="es" lang="es" aria-current="page">Español</a></nav></header>
