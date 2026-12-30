@@ -159,6 +159,23 @@ function runStep(s,D){
     case 'vmask':return s.hs.flatMap(h=>{const v=fields(H[h].hex).version>>>0,m=(v&0x1fffe000)>>>0;return[{label:TR.n492+Number(h).toLocaleString('en-US'),value:'0x'+v.toString(16).padStart(8,'0'),ok:null},{label:TR.n493,value:m?TR.n494+' · 0x'+m.toString(16).padStart(8,'0'):TR.n495,ok:null}]});
     case 'nouts':{const o=outputs(R[s.raw]),t=o.reduce((a,x)=>a+x.sats,0n);return[{label:TR.n496,value:o.length.toLocaleString('en-US'),ok:o.length===s.n},{label:TR.n497,value:fmtBTC(t)+' BTC',ok:fmtBTC(t)===s.sum}]}
     case 'work':return s.hs.map(h=>{const w=(1n<<256n)/(target(fields(H[h].hex).bits)+1n);return{label:TR.n498+Number(h).toLocaleString('en-US'),value:w.toLocaleString('en-US')+' '+TR.n499,ok:w.toString()===s.w[h]}});
+    case 'nlast':return s.hs.map(h=>{const b=hex2b(H[h].hex)[76],i=b<10||b>18&&b<59;return{label:TR.n519+Number(h).toLocaleString('en-US'),value:b+' · '+(i?TR.n520:TR.n521),ok:i!==s.out.includes(h)}});
+    case 'brain':case 'msig':{const P=2n**256n-2n**32n-977n,N=0xFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFEBAAEDCE6AF48A03BBFD25E8CD0364141n,inv=(a,m)=>{let r0=(a%m+m)%m,r1=m,s0=1n,s1=0n;while(r1){const q=r0/r1;[r0,r1]=[r1,r0-q*r1];[s0,s1]=[s1,s0-q*s1]}return(s0%m+m)%m},md=x=>(x%P+P)%P,
+      G=[0x79BE667EF9DCBBAC55A06295CE870B07029BFCDB2DCE28D959F2815B16F81798n,0x483ADA7726A3C4655DA4FBFC0E1108A8FD17B448A68554199C47D08FFB10D4B8n],ad=(A,B)=>{if(!A)return B;if(!B)return A;const l=A[0]===B[0]?md(3n*A[0]*A[0]*inv(2n*A[1],P)):md((B[1]-A[1])*inv(B[0]-A[0],P)),x=md(l*l-A[0]-B[0]);return[x,md(l*(A[0]-x)-A[1])]},
+      mul=(k,Q)=>{let R_=null;while(k){if(k&1n)R_=ad(R_,Q);Q=ad(Q,Q);k>>=1n}return R_},big=b=>BigInt('0x'+b2hex(b)),
+      rmd=m=>{const rl=(x,n)=>x<<n|x>>>32-n,f=(j,x,y,z)=>j<16?x^y^z:j<32?x&y|~x&z:j<48?(x|~y)^z:j<64?x&z|y&~z:x^(y|~z),K=[0,0x5a827999,0x6ed9eba1,0x8f1bbcdc,0xa953fd4e],L=[0x50a28be6,0x5c4dd124,0x6d703ef3,0x7a6d76e9,0],h=x=>[...x].map(c=>parseInt(c,16)),
+        a=h('0123456789abcdef'),r1=[a,[7,4,13,1,10,6,15,3,12,0,9,5,2,14,11,8],[3,10,14,4,9,15,8,1,2,7,0,6,13,11,5,12],[1,9,11,10,0,8,12,4,13,3,7,15,14,5,6,2],[4,0,5,9,7,12,2,10,14,1,3,8,11,6,15,13]].flat(),
+        r2=[[5,14,7,0,9,2,11,4,13,6,15,8,1,10,3,12],[6,11,3,7,0,13,5,10,14,15,8,12,4,9,1,2],[15,5,1,3,7,14,6,9,11,8,12,2,10,0,4,13],[8,6,4,1,3,11,15,0,5,12,2,13,9,7,10,14],[12,15,10,4,1,5,8,7,6,2,13,14,0,3,9,11]].flat(),
+        s1=[[11,14,15,12,5,8,7,9,11,13,14,15,6,7,9,8],[7,6,8,13,11,9,7,15,7,12,15,9,11,7,13,12],[11,13,6,7,14,9,13,15,14,8,13,6,5,12,7,5],[11,12,14,15,14,15,9,8,9,14,5,6,8,6,5,12],[9,15,5,11,6,8,13,12,5,12,13,14,11,8,5,6]].flat(),
+        s2=[[8,9,9,11,13,15,15,5,7,7,8,11,14,14,12,6],[9,13,15,7,12,8,9,11,7,7,12,7,6,15,13,11],[9,7,15,11,8,6,6,14,12,13,5,14,13,13,7,5],[15,5,8,11,14,14,6,14,6,9,12,9,12,5,15,8],[8,5,12,9,12,5,14,6,8,13,6,5,15,13,11,11]].flat();
+        const b=new Uint8Array(64);b.set(m);b[32]=128;b[57]=1;const w=new DataView(b.buffer),X=i=>w.getUint32(4*i,true),q=[0x67452301,0xefcdab89,0x98badcfe,0x10325476,0xc3d2e1f0];let[A,B,C,E,F]=q,[a2,b2,c2,d2,e2]=q;
+        for(let j=0;j<80;j++){let t=rl(A+f(j,B,C,E)+X(r1[j])+K[j>>4]|0,s1[j])+F|0;A=F;F=E;E=rl(C,10);C=B;B=t;t=rl(a2+f(79-j,b2,c2,d2)+X(r2[j])+L[j>>4]|0,s2[j])+e2|0;a2=e2;e2=d2;d2=rl(c2,10);c2=b2;b2=t}
+        const o=new Uint8Array(20),v=new DataView(o.buffer);[q[1]+C+d2,q[2]+E+e2,q[3]+F+a2,q[4]+A+b2,q[0]+B+c2].forEach((x,i)=>v.setUint32(4*i,x>>>0,true));return o},
+      addr=pub=>{const h=cat(new Uint8Array(1),rmd(sha256(pub))),x=cat(h,dsha(h).slice(0,4));let n=big(x),o='';while(n){o='123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz'[Number(n%58n)]+o;n/=58n}return'1'+o},enc=new TextEncoder();
+      if(s.t==='brain'){const k=sha256(enc.encode(s.w)),Q=mul(big(k),G),a=addr(hex2b('04'+Q.map(x=>x.toString(16).padStart(64,'0')).join('')));return[{label:TR.n522,value:s.w,ok:null},{label:TR.n523,value:b2hex(k),ok:null},{label:TR.n524,value:a,ok:a===s.a}]}
+      const pk=outputs(R[s.raw])[0].spk.slice(2,-2),pub=hex2b(pk),g=Uint8Array.from(atob(s.b64),c=>c.charCodeAt(0)),r=big(g.slice(1,33)),z=big(g.slice(33)),m=enc.encode(D.sgmsg),e=big(dsha(cat(cat(enc.encode('\x18Bitcoin Signed Message:\n'),Uint8Array.of(253,m.length&255,m.length>>8)),m))),w=inv(z,N),
+        Q=ad(mul(e*w%N,G),mul(r*w%N,[BigInt('0x'+pk.slice(2,66)),BigInt('0x'+pk.slice(66))]));
+      return[{label:TR.n525,value:D.sgmsg.split('\n')[0],ok:m.length===362},{label:TR.n526,value:addr(pub),ok:addr(pub)===s.a},{label:TR.n527,value:s.b64,ok:Q[0]%N===r}]}
     case 'lsb':{const inR=x=>x<=9||(x>=19&&x<=58);return s.hs.map(k=>{const f=fields(H[k].hex);return{label:TR.j061+Number(k).toLocaleString('en-US')+TR.j062,value:f.lsb+(inR(f.lsb)?TR.j063:TR.j064),ok:null}})}
   }
   return[{label:TR.j065,value:s.t,ok:false}];

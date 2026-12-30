@@ -1,6 +1,6 @@
-# Bitcoin Archaeology: Bitcoin: 72 questions answered from the blocks
+# Bitcoin Archaeology: Bitcoin: 77 questions answered from the blocks
 
-> How many bitcoin does Satoshi have? Is the 21 million cap really kept? Can a quantum computer break Bitcoin? 72 common questions, each answered in a line from real blocks and transactions we recomputed.
+> How many bitcoin does Satoshi have? Is the 21 million cap really kept? Can a quantum computer break Bitcoin? 77 common questions, each answered in a line from real blocks and transactions we recomputed.
 
 https://btc.habitnara.com/answers/en.html
 
@@ -155,6 +155,47 @@ Updated: 2026-12-18
 - learnmeabitcoin: Block 9: https://learnmeabitcoin.com/explorer/block/000000008d9dc510f23c2657fc4f67bea30078cc05a90eb89e84cc475c080805
 
 Updated: 2026-12-18
+
+## Did Hal Finney mine block 78? Checked by nonce and wallet
+
+- URL: https://btc.habitnara.com/story/hal-finney-block-78/en.html
+- Not provable from the chain alone · January 11, 2009 · Block 78
+- The claim: Block 78, found on January 11, 2009, was mined by Hal Finney. It is the first block mined by someone other than Satoshi.
+- One-line conclusion: The chain alone cannot confirm it. Among blocks 70 to 79, block 78 is the only one outside the pattern of the miner thought to be Satoshi, which fits Finney's words about mining a block in the 70s. But in 2011 this reward was spent in linked transactions with the rewards of 63 other blocks, and those blocks run until March 30. That is more than the several blocks Finney wrote of mining over the next days, but the post gives no date for switching off, so there is no telling whether this wallet of 64 rewards was Finney's. A block does not carry the name of its miner.
+
+### Verified by hashing
+
+- Reading the last nonce byte of blocks 70 to 79, nine are inside the pattern and only block 78, with 228, is outside. In all of blocks 1 to 99, only 12, 64 and 78 are outside. So it is not certain either that 78 was the first block by someone other than Satoshi: 12 and 64 came earlier.
+- The 50 BTC of block 78 were spent in block 130,667 on June 14, 2011. Of the 31 inputs, 29 are mining rewards of blocks 78 to 9,103, signed together in one transaction that sent 2,000 BTC to one address.
+- 40 minutes later a transaction in block 130,675 added 35 more block rewards and three other inputs to the 0.43 BTC of change from the first one and sent 2,000.84 BTC. The two transactions hold 64 rewards, 3,200 BTC. 17 were mined in January 2009, 27 in February and 20 in March, the last on March 30.
+- The public key to which Satoshi sent 10 BTC in the first payment (block 170) does not appear among the inputs of these two transactions. Nothing here links this wallet directly to the key known as Finney's. Finney wrote of finding the old wallet again in late 2010 and moving the coins to an offline wallet as the price climbed, but gave no date, so there is no telling whether these June 2011 transactions are that move.
+
+### Evidence from outside the chain
+
+- [Records and testimony] In the 2013 post “Bitcoin and me”, Hal Finney wrote of mining a block in the 70s and of receiving 10 BTC from Satoshi in the first transaction. Several more blocks followed over the next days, and then the miner was switched off because the computer ran hot and the fan noise was annoying. The post gives neither the date of switching off nor an exact block number. Explorers and many articles name block 78.
+- [Rules and arithmetic] Collecting the nonces of the early blocks shows the trace of a single mining machine that used only 0-9 and 19-58 as the last byte. The miner behind this pattern is thought to be Satoshi. A block from any other machine falls in that range by chance 19.5% of the time.
+
+### Interpretation and attribution
+
+- Inputs signed together in one transaction are usually taken as one wallet. Read that way, the wallet that mined block 78 kept mining for more than two and a half months. Finney may have run it longer than remembered, Finney's block may have been another number, or the keys may have been gathered in one place later. The chain does not say which.
+
+### What we did not check
+
+- The name of whoever mined block 78. The block holds only a public key.
+- Exactly which blocks Hal Finney mined. Finney did not give exact numbers either.
+
+### Transactions and addresses
+
+- Block 78 reward txid: 7ea1d2304f1f95fae773ed8ef67b51cfd5ab33ea8b6ab0a932ee3e248b7ba74c
+- Txid of the transaction that spent it: 5c85ed63469aa9971b5d01063dbb8bcdafd412b2f51a3d24abf2e310c028bbf8
+
+### Sources
+
+- Hal Finney: Bitcoin and me (2013): https://nakamotoinstitute.org/library/bitcoin-and-me/
+- mempool.space: tx 5c85ed63…: https://mempool.space/tx/5c85ed63469aa9971b5d01063dbb8bcdafd412b2f51a3d24abf2e310c028bbf8
+- mempool.space: tx 567a9a7f…: https://mempool.space/tx/567a9a7f9191db644a09985fad113dd6ee770eac69454317430e694305be9c56
+
+Updated: 2026-12-30
 
 ## Bitcoin's first fee: 1 BTC in block 2,817 of 2009
 
@@ -463,6 +504,46 @@ Updated: 2026-12-18
 
 Updated: 2026-12-25
 
+## The 2011 allinvain theft of 25,000 BTC, checked on the chain
+
+- URL: https://btc.habitnara.com/story/allinvain-25000-btc-theft-2011/en.html
+- Partly confirmed · June 13, 2011 · Block 130,560
+- The claim: In June 2011 a bitcoin forum user called allinvain reported waking up to find 25,000 BTC gone from a wallet kept on a computer. Someone had stolen them, the post said.
+- One-line conclusion: The money did move. One transaction in block 130,560 gathered 478 inputs and sent exactly 25,000 BTC to one address, and 29 minutes later it was split in two. The address and time in the victim's post match the chain. But every signature was made with the right key, so the claim that this was a theft rests on the victim's word.
+
+### Verified by hashing
+
+- The time of block 130,560 is 2011-06-13 16:52:23 UTC, which is 12:52 in US Eastern daylight time. The post says standard time (EST), but only daylight time fits. Transaction 4885ddf1… gathered 25,000.62 BTC from 478 inputs and sent 25,000 BTC to that address and 0.01 BTC to another. The fee was 0.61 BTC.
+- 435 of the 478 inputs were block rewards of 50 BTC that had never been spent. That is 21,750 BTC. The wallet seems to have been built up mostly by mining.
+- All 478 signatures are valid. The first input comes from 1J18yk7D…, the address the victim named as their own.
+- 29 minutes later, in block 130,567, the 25,000 BTC were split into 22,500 BTC and 2,500 BTC. The victim had not even posted on the forum yet.
+
+### Evidence from outside the chain
+
+- [Records and testimony] On June 13, 2011 allinvain posted on Bitcointalk about waking up to find a very large part of the bitcoin gone to the address 1KPTdMb6…. The post gives the time as 12:52 US Eastern time. It says that a mining pool account had been broken into first and that the wallet file, kept on a Windows computer, was not encrypted.
+- [Rules and arithmetic] Bitcoin sends money when the signature is valid. It does not ask whether the signer is the owner or a thief, and there is no undo button. The wallet program of that time could not yet encrypt its file.
+
+### Interpretation and attribution
+
+- There was a backup. But a backup only helps when the file is lost. If someone who copied the keys sends the money first, what the backup holds is an empty wallet.
+
+### What we did not check
+
+- Who sent the money. The chain holds only valid signatures.
+- Who finally got the split money. Here we followed it only to the first split.
+
+### Transactions and addresses
+
+- Transaction txid: 4885ddf124a0f97b5a3775a12de0274d342d12842ebe59520359f976721ac8c3
+- Address that received the money: 1KPTdMb6p7H3YCwsyFqrEmKGmsHqe1Q3jg
+
+### Sources
+
+- Bitcointalk: allinvain, 2011-06-13 (archive): https://web.archive.org/web/20130121122324/https://bitcointalk.org/index.php?topic=16457.0
+- mempool.space: tx 4885ddf1…: https://mempool.space/tx/4885ddf124a0f97b5a3775a12de0274d342d12842ebe59520359f976721ac8c3
+
+Updated: 2026-12-30
+
 ## Did Satoshi leave because of WikiLeaks? Checking the dates
 
 - URL: https://btc.habitnara.com/story/satoshi-wikileaks-disappearance/en.html
@@ -583,7 +664,7 @@ Updated: 2026-12-26
 - Bitcoin Wiki: Eligius: https://en.bitcoin.it/wiki/Eligius
 - mempool.space: block 133,471: https://mempool.space/block/00000000000001f9500e4a5dd2e4e50209d53760940f21fd2066137d5b1e7687
 
-Updated: 2026-12-26
+Updated: 2026-12-30
 
 ## Tribute in the blockchain: Len Sassaman’s portrait in Bitcoin
 
@@ -1265,6 +1346,48 @@ Updated: 2026-12-25
 
 Updated: 2026-12-18
 
+## Brainwallet passwords “password” and “cat”, swept by a 1 MB transaction
+
+- URL: https://btc.habitnara.com/story/brainwallet-1mb-transaction-block-364292/en.html
+- Confirmed · July 7, 2015 · Block 364,292
+- The claim: In July 2015 a 1 MB transaction filled a whole block. It swept up the small change sitting in wallets made from passwords as easy as “password”.
+- One-line conclusion: True. Apart from its coinbase, block 364,292 holds a single transaction of 999,657 bytes. Its 5,569 inputs come from three addresses whose private keys are the SHA-256 hashes of the words “password1”, “password” and “cat”. We computed them and they match. The money collected this way was 0.05569 BTC.
+
+### Verified by hashing
+
+- Block 364,292 (2015-07-07 18:19:07 UTC) is 999,923 bytes and holds only two transactions: the coinbase and one of 999,657 bytes. That one has 5,569 inputs and a single output of 0.05569 BTC, which is 1,000 satoshis per input.
+- The 5,569 inputs come from three addresses: 3,413 from the one made with “password1”, 1,089 from “password” and 1,067 from “cat”. Hash each word with SHA-256, use it as a private key, derive the address, and the same three addresses come out.
+- The coinbase carries a note in Chinese saying that New Horizons is 8,014,297 km from Pluto. The probe was a week away from its flyby. The block is attributed to F2Pool.
+- Checking one signature of this transaction means hashing 228,404 bytes. For 5,569 of them that is 1,271,981,876 bytes: 1.27 GB for a 1 MB transaction. We checked the first signature this way and it is valid.
+
+### Evidence from outside the chain
+
+- [Rules and arithmetic] A brainwallet hashes an easy-to-remember phrase and uses the result as the private key. Anyone who guesses the phrase can make the same key. A wallet made from a common word is as good as ownerless.
+- [Rules and arithmetic] With the signatures of that time, almost the whole transaction had to be hashed again for every input. Twice the inputs means four times the hashing. SegWit inputs solved this by hashing the shared parts only once.
+- [Records and testimony] Bitcoin developer Rusty Russell wrote the next day about reports that Bitcoin Core took about 25 seconds to process this block, and explained why. Russell took the data to hash for one signature, with the other inputs' signatures removed, to be about 6 KB, and blamed the way the software copied the transaction each time. But 41 bytes remain for every input, so our count is the 228,404 bytes given above. That post gives the money collected as 0.5569 BTC, but the value on the chain is a tenth of that, 0.05569 BTC.
+
+### Interpretation and attribution
+
+- Who scattered the small change is unknown. Russell wrote that F2Pool, which mined this block, scooped up some of the spam that had been going to wallets with weak passwords. Next to the block reward of 25 BTC, 0.05569 BTC is about 0.2%, so it does not look like something done for profit, but that is our own guess.
+
+### What we did not check
+
+- How long a block takes to process. The chain keeps no record of it, and it depends on the computer and the program.
+- Who sent the small change, and why.
+
+### Transactions and addresses
+
+- Transaction txid: bb41a757f405890fb0f5856228e23b715702d714d59bf2b1feb70d8b2b4e3e08
+- Address made from “password”: 16ga2uqnF1NqpAuQeeg7sTCAdtDUwDyJav
+
+### Sources
+
+- Rusty Russell: The Megatransaction (2015-07-08): https://rusty.ozlabs.org/2015/07/08/the-megatransaction-why-does-it-take-25-seconds.html
+- BIP 143: https://github.com/bitcoin/bips/blob/master/bip-0143.mediawiki
+- mempool.space: tx bb41a757…: https://mempool.space/tx/bb41a757f405890fb0f5856228e23b715702d714d59bf2b1feb70d8b2b4e3e08
+
+Updated: 2026-12-30
+
 ## The 291 BTC transaction fee paid to send 0.0001 BTC
 
 - URL: https://btc.habitnara.com/story/291-btc-transaction-fee-2016/en.html
@@ -1595,6 +1718,47 @@ Updated: 2026-12-26
 - mempool.space: address 1HyYMM…: https://mempool.space/address/1HyYMMCdCcHnfjwMW2jE4cv9qVkVDFUzVa
 
 Updated: 2026-12-18
+
+## Binance hack 2019: the 7,074 BTC transaction and the rollback debate
+
+- URL: https://btc.habitnara.com/story/binance-hack-7000-btc-2019/en.html
+- Partly confirmed · May 7, 2019 · Block 575,013
+- The claim: In May 2019, 7,000 bitcoins were stolen from Binance in a single transaction. Binance even considered rolling back the blockchain.
+- One-line conclusion: The transaction is right there on the chain. One transaction in block 575,013 sent 7,074.18 BTC to 44 outputs, and the 19 large ones were gathered into seven addresses the next day, within six hours. That this was a hack, and that Binance considered and dropped the idea of asking miners to undo it, comes from Binance's own statements.
+
+### Verified by hashing
+
+- Transaction e8b40609… is in block 575,013 (2019-05-07 17:17:18 UTC). Of its 71 inputs, 70 are amounts of 100 BTC held at the address 1NDyJtNT…. It sent 7,074.18107031 BTC to 44 outputs with a fee of 0.01188 BTC.
+- 21 of the 44 outputs are SegWit addresses starting with bc1, and 99.97% of the money went to them. 19 of those are large, between 89 and 671 BTC each. The other 25 outputs together got 3.22 BTC.
+- The 19 large outputs moved again the next day between 09:09 and 14:52 UTC in nine transactions. Six addresses received almost the same amount, about 1,060.64 BTC each, and a seventh 707.10 BTC.
+- The block reward was 12.5 BTC then. The stolen money equals the rewards of 566 blocks, close to four days of mining. It took 89 blocks before the coins began to move to their next addresses.
+
+### Evidence from outside the chain
+
+- [Records and testimony] Binance announced on May 7, 2019 that hackers had taken about 7,000 BTC in this one transaction. It said they had collected users' API keys and two-factor codes through phishing and malware, and that the damage was limited to one hot wallet holding about 2% of its bitcoin. It promised to cover the loss from its own fund.
+- [Records and testimony] Changpeng Zhao, then chief executive, said that paying miners to rebuild the blocks had been considered and dropped after talking with several people. The reasons given were that it could damage trust in bitcoin and split the chain. Zhao said the idea came first from developer Jeremy Rubin, not from the exchange's team.
+
+### Interpretation and attribution
+
+- No rule forbids rebuilding blocks. It is possible if that much hash power does the work again. What stands in the way is cost and agreement. The transaction is still in the same place, with more than 400,000 blocks on top of it.
+
+### What we did not check
+
+- Who the hackers were and how they got in. The chain holds only a transaction with valid signatures.
+- Who owns the 25 small outputs.
+
+### Transactions and addresses
+
+- Transaction txid: e8b406091959700dbffcff30a60b190133721e5c39e89bb5fe23c5a554ab05ea
+- Address the money left from: 1NDyJtNTjmwk5xPNhjgAMu4HDHigtobu1s
+
+### Sources
+
+- Binance: security breach update (2019-05-07): https://www.binance.com/en/support/articles/360028031711
+- Cointelegraph via Yahoo Finance (2019-05-10): https://finance.yahoo.com/news/funds-safu-reorg-not-know-213500760.html
+- mempool.space: tx e8b40609…: https://mempool.space/tx/e8b406091959700dbffcff30a60b190133721e5c39e89bb5fe23c5a554ab05ea
+
+Updated: 2026-12-30
 
 ## Third Bitcoin halving (2020) and the New York Times headline
 
@@ -2771,6 +2935,7 @@ Updated: 2026-12-18
 - Besides the rewards, 10 dust inputs of 546-548 satoshis were spent too. All of them sat on the P2PKH address made from the same public key. The chain does not record who sent that dust.
 - The new P2WSH outputs show only the hash of a script. The public key inside appears only when these coins are spent again. The original P2PK outputs had shown their public keys for 17 years.
 - The last nonce byte of the three source blocks is 83, 251 and 53. Only block 30,178 falls in the range 0-9, 19-58 of the miner thought to be Satoshi (Patoshi). Any block lands in that range with about 19.5% probability.
+- The reward of block 33,935, moved by the second transaction, belongs to one of the 145 keys that signed a May 2020 message calling Craig Wright a liar. The rewards of the other 144 keys all moved between December 3 and 9 too (see the “145 signatures” story).
 
 ### Evidence from outside the chain
 
@@ -2798,7 +2963,49 @@ Updated: 2026-12-18
 - The Block: earliest bitcoin started moving (2026-12-05): https://www.theblock.co/news/ecosystems/2026-12-05-414-million-of-the-earliest-bitcoin-ever-mined-started-moving-for-the-first-time-this-week-450781
 - mempool.space: tx bb008701…: https://mempool.space/tx/bb008701cb9c9f858e64b8c49b03c0f8c27e0201082fb23db42e260815ad9fe7
 
-Updated: 2026-12-18
+Updated: 2026-12-30
+
+## 145 keys that signed a message calling Craig Wright a fraud moved their coins in 2026
+
+- URL: https://btc.habitnara.com/story/craig-wright-145-signatures-2026/en.html
+- Partly confirmed · May 2020 and December 2026 · Blocks 14,083-33,935
+- The claim: Of the addresses Craig Wright claimed in court to own, 145 signed a message calling Wright a liar and a fraud. Their 7,250 BTC all moved in December 2026.
+- One-line conclusion: Both the signatures and the moves are real. We checked all 145 signatures and every one is valid, and the 145 keys are those of 145 block rewards from May 2009 to January 2010. All of those rewards moved to new addresses, in 145 transactions, between December 3 and 9, 2026. That these addresses were on Wright's list comes from court papers and press reports, and the chain does not say who owns the keys.
+
+### Verified by hashing
+
+- The message is 362 bytes long. We checked the 145 signatures one by one and all are valid. Each was made with a different key.
+- All 145 keys are public keys that received a block reward: 9 in blocks 14,083 to 15,012 of May 2009, and 136 in blocks 29,711 to 33,935, from December 2009 to January 10, 2010. At 50 BTC each, that is 7,250 BTC.
+- All 145 rewards were spent between December 3 and 9, 2026, in blocks 978,580 to 979,397. Each reward has its own transaction and went to its own new address. The 145 transactions have 666 inputs in all, and every signature is valid.
+- 134 went to P2WSH addresses on December 3 to 7, and 11 went to P2WPKH addresses on December 9. The 9 rewards of May 2009 all moved on the 9th. Both kinds of address keep the public key hidden until the money is spent again.
+- The last nonce byte falls inside the pattern thought to be Satoshi's (0-9, 19-58) in only 44 of the 145 blocks. If that miner had mined them all, it would be 145. Instead, not one of the 145 has a last byte of 10-18 or 59-127. Evenly spread values would land there three times in ten, and in the neighboring blocks of December 2009 and January 2010 about one in four does. It looks like the trace of mining machines running the same way, but it does not say who ran them.
+
+### Evidence from outside the chain
+
+- [Records and testimony] Wright claims to be Satoshi and, in the US lawsuit brought by the Kleiman side, submitted a list of bitcoin addresses, claiming to own them. In May 2020, after the list became known, a message with signatures from 145 addresses appeared online. It says that Wright is a liar and does not have the keys that signed it.
+- [Records and testimony] Galaxy Research also announced the same link in December 2026, according to press reports. Its count at that point was 112 of the signing keys, and it said this miner's blocks do not match Satoshi's mining pattern. In 2024 the High Court in England ruled that Wright is not Satoshi.
+
+### Interpretation and attribution
+
+- The keys that signed in 2020 and the keys that moved the coins in 2026 are the same. That does not prove one owner through those six and a half years, because keys can be handed over.
+
+### What we did not check
+
+- Who wrote the message and who moved the coins.
+- The full list submitted to the court. Here we checked only the 145 addresses with signatures.
+
+### Transactions and addresses
+
+- Address of the block 33,935 reward: 1LsZpodgMzW8bzHiSQS1kpZu9JzpdVLPB9
+- Txid that moved that reward: db8166ccc8e8a99a87c226e45e349bbd3a496f52b4e4b934950db827d6681032
+
+### Sources
+
+- craigwrightisnotsatoshi.com: message and 145 signatures: https://craigwrightisnotsatoshi.com/
+- Decrypt: 145 addresses call Craig Wright a fraud (2020-05): https://decrypt.co/30098/craig-wright-fraud-bitcoin-addresses
+- Atlabyte: early miner and the 2020 message (2026-12): https://atlabyte.com/en/news/early-bitcoin-miner-moves-15400-btc-714-million-after-17-year-dormancy
+
+Updated: 2026-12-30
 
 ## Solo-mined Bitcoin block 980,373: how a small miner got 3.14 BTC
 
